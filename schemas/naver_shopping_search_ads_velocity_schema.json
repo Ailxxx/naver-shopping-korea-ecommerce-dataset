@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Naver Shopping Keyword Search Rank, Paid Sponsored Ads & Sales Velocity Schema (24 Columns)",
+  "provider": "KorDataFeed (https://kordatafeed.com)",
+  "contact": "data@kordatafeed.com",
+  "platforms_covered": [
+    "Naver Shopping",
+    "Naver SmartStore",
+    "Naver BrandStore",
+    "Coupang",
+    "Gmarket",
+    "11st",
+    "SSG.com",
+    "LotteON"
+  ],
+  "column_count": 24,
+  "columns": [
+    {
+      "name": "snapshot_date",
+      "example": "2026-12-11"
+    },
+    {
+      "name": "captured_at_utc",
+      "example": "2026-12-11T18:32:46Z"
+    },
+    {
+      "name": "search_keyword_kr",
+      "example": "47브랜드 엠엘비 로스엔젤레스 다저스 '47 MVP"
+    },
+    {
+      "name": "sort_mode",
+      "example": "RECOMMEND"
+    },
+    {
+      "name": "search_page_no",
+      "example": "1"
+    },
+    {
+      "name": "slot_rank_on_page",
+      "example": "24"
+    },
+    {
+      "name": "total_keyword_results",
+      "example": "259"
+    },
+    {
+      "name": "is_sponsored_ad",
+      "example": "false"
+    },
+    {
+      "name": "nv_mid",
+      "example": "12436244690"
+    },
+    {
+      "name": "catalog_id",
+      "example": ""
+    },
+    {
+      "name": "store_type",
+      "example": "Naver_SmartStore_3P"
+    },
+    {
+      "name": "merchant_store_name",
+      "example": "SENSIBLE"
+    },
+    {
+      "name": "brand_name",
+      "example": "SENSIBLE"
+    },
+    {
+      "name": "leaf_category_id",
+      "example": ""
+    },
+    {
+      "name": "category_name_kr",
+      "example": "야구모자"
+    },
+    {
+      "name": "product_title_kr",
+      "example": "MLB모자 47브랜드 캡 LA다저스 볼캡"
+    },
+    {
+      "name": "original_disp_price_krw",
+      "example": "49900"
+    },
+    {
+      "name": "discounted_card_price_krw",
+      "example": "28900"
+    },
+    {
+      "name": "markdown_pct",
+      "example": "42.08"
+    },
+    {
+      "name": "shipping_fee_krw",
+      "example": "0"
+    },
+    {
+      "name": "has_coupon_or_npay_badge",
+      "example": "false"
+    },
+    {
+      "name": "recent_purchase_velocity_cnt",
+      "example": "0"
+    },
+    {
+      "name": "cumulative_review_cnt",
+      "example": "8181"
+    },
+    {
+      "name": "listing_open_date",
+      "example": ""
+    }
+  ]
+}

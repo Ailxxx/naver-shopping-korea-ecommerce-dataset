@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Naver Shopping Coupon Stack, Naver Pay (NPay) Point Rebate & Net Effective Price Schema (26 Columns)",
+  "provider": "KorDataFeed (https://kordatafeed.com)",
+  "contact": "data@kordatafeed.com",
+  "platforms_covered": [
+    "Naver Shopping",
+    "Naver SmartStore",
+    "Naver BrandStore",
+    "Coupang",
+    "Gmarket",
+    "11st",
+    "SSG.com",
+    "LotteON"
+  ],
+  "column_count": 26,
+  "columns": [
+    {
+      "name": "snapshot_date",
+      "example": "2026-12-12"
+    },
+    {
+      "name": "sku_id",
+      "example": "11469820542"
+    },
+    {
+      "name": "product_no",
+      "example": "11416304430"
+    },
+    {
+      "name": "store_type",
+      "example": "Naver_BrandStore_1P"
+    },
+    {
+      "name": "store_slug",
+      "example": "celltrionbeauty"
+    },
+    {
+      "name": "channel_name",
+      "example": "셀트리온 한스킨"
+    },
+    {
+      "name": "brand_name",
+      "example": "한스킨"
+    },
+    {
+      "name": "leaf_category_id",
+      "example": "50000439"
+    },
+    {
+      "name": "category_path_kr",
+      "example": "화장품/미용>스킨케어>에센스/세럼/앰플"
+    },
+    {
+      "name": "product_title_kr",
+      "example": "[라운지전용] 한스킨 어린 비피다 엑스퍼트 바이옴 앰플 50ml"
+    },
+    {
+      "name": "gross_list_price_krw",
+      "example": "30000"
+    },
+    {
+      "name": "seller_instant_discount_krw",
+      "example": "22200"
+    },
+    {
+      "name": "platform_instant_discount_krw",
+      "example": "0"
+    },
+    {
+      "name": "live_discounted_price_krw",
+      "example": "7800"
+    },
+    {
+      "name": "optimal_coupon_discount_krw",
+      "example": "0"
+    },
+    {
+      "name": "checkout_cash_price_krw",
+      "example": "7800"
+    },
+    {
+      "name": "npay_base_confirmed_pts",
+      "example": "78"
+    },
+    {
+      "name": "npay_paymoney_bonus_pts",
+      "example": "117"
+    },
+    {
+      "name": "npay_bankbook_bonus_pts",
+      "example": "39"
+    },
+    {
+      "name": "npay_seller_event_pts",
+      "example": "1700"
+    },
+    {
+      "name": "npay_membership_extra_pts",
+      "example": "0"
+    },
+    {
+      "name": "npay_review_reward_pts",
+      "example": "300"
+    },
+    {
+      "name": "npay_max_expected_pts",
+      "example": "3170"
+    },
+    {
+      "name": "card_promo_headline_kr",
+      "example": "라인프렌즈 카드 최대 156원 추가 적립(2%)"
+    },
+    {
+      "name": "buyer_net_effective_price_krw",
+      "example": "5905"
+    },
+    {
+      "name": "effective_total_subsidy_pct",
+      "example": "80.32"
+    }
+  ]
+}

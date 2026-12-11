@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Naver SmartStore & BrandStore Product Detail, Option Variant Stock & Ratings Schema (30 Columns)",
+  "provider": "KorDataFeed (https://kordatafeed.com)",
+  "contact": "data@kordatafeed.com",
+  "platforms_covered": [
+    "Naver Shopping",
+    "Naver SmartStore",
+    "Naver BrandStore",
+    "Coupang",
+    "Gmarket",
+    "11st",
+    "SSG.com",
+    "LotteON"
+  ],
+  "column_count": 30,
+  "columns": [
+    {
+      "name": "snapshot_date",
+      "example": "2026-12-12"
+    },
+    {
+      "name": "sku_id",
+      "example": "5640596355"
+    },
+    {
+      "name": "product_no",
+      "example": "5615918780"
+    },
+    {
+      "name": "store_type",
+      "example": "Naver_BrandStore_1P"
+    },
+    {
+      "name": "store_slug",
+      "example": "jardin"
+    },
+    {
+      "name": "channel_name",
+      "example": "JARDIN"
+    },
+    {
+      "name": "merchant_account_no",
+      "example": "500245743"
+    },
+    {
+      "name": "brand_name",
+      "example": "쟈뎅"
+    },
+    {
+      "name": "manufacturer_name",
+      "example": "JARDIN"
+    },
+    {
+      "name": "leaf_category_id",
+      "example": "50002605"
+    },
+    {
+      "name": "category_path_kr",
+      "example": "식품>음료>커피>커피음료"
+    },
+    {
+      "name": "product_title_kr",
+      "example": "쟈뎅 편의점 커피 파우치 시그니처 블랙 230ml 10팩+10팩 외 12종"
+    },
+    {
+      "name": "msrp_price_krw",
+      "example": "19400"
+    },
+    {
+      "name": "live_sale_price_krw",
+      "example": "11500"
+    },
+    {
+      "name": "total_sku_stock_qty",
+      "example": "12099395"
+    },
+    {
+      "name": "is_sold_out",
+      "example": "false"
+    },
+    {
+      "name": "has_option_variants",
+      "example": "true"
+    },
+    {
+      "name": "variant_option_count",
+      "example": "143"
+    },
+    {
+      "name": "in_stock_variant_count",
+      "example": "121"
+    },
+    {
+      "name": "top_variant_name",
+      "example": "01_시그니처 블랙 230ml 10팩 / 01_시그니처 블랙 230ml 10팩"
+    },
+    {
+      "name": "top_variant_stock_qty",
+      "example": "99783"
+    },
+    {
+      "name": "top_variant_addon_krw",
+      "example": "0"
+    },
+    {
+      "name": "variants_stock_breakdown_json",
+      "example": "[{\"id\":\"48248377585\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 01_시그니처 블랙 230ml 10팩\",\"stock_qty\":99783,\"addon_krw\":0,\"usable\":true},{\"id\":\"48248377586\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 02_시그니처 스위트 230ml 10팩\",\"stock_qty\":99980,\"addon_krw\":0,\"usable\":true},{\"id\":\"48248377587\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 03_시그니처 헤이즐넛 230ml 10팩\",\"stock_qty\":99969,\"addon_krw\":0,\"usable\":true},{\"id\":\"48248377589\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 04_까페리얼 복숭아아이스티 230ml 10팩\",\"stock_qty\":99986,\"addon_krw\":0,\"usable\":true},{\"id\":\"48248377590\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 05_까페리얼 블루레몬에이드 230ml 10팩\",\"stock_qty\":99996,\"addon_krw\":0,\"usable\":true},{\"id\":\"48248377592\",\"variant\":\"01_시그니처 블랙 230ml 10팩 / 06_까페리얼 샤인머스캣 230ml 10팩\",\"stock_qty\":99993,\"addon_krw\":0,\"usable\":true}]"
+    },
+    {
+      "name": "review_total_count",
+      "example": "865"
+    },
+    {
+      "name": "avg_rating_5pt",
+      "example": "4.9"
+    },
+    {
+      "name": "five_star_reviews",
+      "example": "796"
+    },
+    {
+      "name": "one_star_reviews",
+      "example": "1"
+    },
+    {
+      "name": "base_shipping_fee_krw",
+      "example": "0"
+    },
+    {
+      "name": "free_shipping_threshold_krw",
+      "example": "0"
+    },
+    {
+      "name": "is_naver_arrival_guaranteed",
+      "example": "false"
+    }
+  ]
+}
