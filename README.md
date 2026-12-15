@@ -1,27 +1,55 @@
-# Naver Shopping, SmartStore & South Korea E-Commerce Dataset (4-Suite Open Sample)
+# Naver Shopping, SmartStore & South Korea E-Commerce Dataset (4-Suite Open Sample + Live API)
 
-[![Portal](https://img.shields.io/badge/Enterprise%20Portal-kordatafeed.com-0284c7?style=flat-square)](https://kordatafeed.com)
+[![Live API Console](https://img.shields.io/badge/Live_API_Console-30_Free_Trial_Credits-0284c7?style=flat-square)](https://api.kordatafeed.com/app/)
+[![OpenAPI Docs](https://img.shields.io/badge/OpenAPI_Docs-5_Naver_Endpoints-10b981?style=flat-square)](https://api.kordatafeed.com/docs)
+[![Portal](https://img.shields.io/badge/Portal-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
+[![Compliance](https://img.shields.io/badge/Compliance-Zero_PII_%C2%B7_Non--MNPI-22c55e?style=flat-square)](https://kordatafeed.com/compliance.html)
 [![Schema](https://img.shields.io/badge/Schema-4%20Tables%20%C2%B7%20102%20Normalized%20Fields-10b981?style=flat-square)](https://kordatafeed.com/schema.html)
 [![Datarade](https://img.shields.io/badge/Datarade-Verified%20Storefront-38bdf8?style=flat-square)](https://kordatafeed.mydatastorefront.com)
-[![Compliance](https://img.shields.io/badge/Compliance-100%25%20Public%20Web%20%C2%B7%20Zero--PII%20%C2%B7%20Non--MNPI-22c55e?style=flat-square)](https://kordatafeed.com/compliance.html)
 
 Official 4-table evaluation sample and technical schema documentation for **KorDataFeed**'s South Korea e-commerce data infrastructure — indexing **50,000,000+ active SKUs** and **200,000,000+ daily observations** across **Naver Shopping (`네이버 쇼핑`)**, **Naver SmartStore (`스마트스토어` 3P)**, **Naver BrandStore (`브랜드스토어` 1P)**, and **Naver EP cross-marketplace price comparison** (benchmarking identical products against **Coupang**, **Gmarket**, **11st**, **SSG.com**, **LotteON**, and **Auction**).
 
-- **Live 4-Table Interactive Terminal & Enterprise Portal:** https://kordatafeed.com
-- **Full 102-Field Data Dictionary & REST API Docs:** https://kordatafeed.com/schema.html
-- **Verified Datarade Data Storefront:** https://kordatafeed.mydatastorefront.com
-- **Enterprise Feed / Custom 1,000-SKU PoC Desk:** `data@kordatafeed.com`
+---
+
+## Live Real-Time API Console (`api.kordatafeed.com`)
+
+Need live JSON instead of static snapshots? **[KorDataFeed Real-Time Naver API Console](https://api.kordatafeed.com/app/)** exposes **5 independent HTTP endpoints** for production Naver Shopping, SmartStore (3P), BrandStore (1P), and cross-marketplace pricing workflows:
+
+| Endpoint | Module | Key Structured Output |
+| :--- | :--- | :--- |
+| `POST /api/v1/naver/search` | **Keyword Search & Ads** | Organic SERP ranks, paid sponsored ad flags (`is_sponsored_ad`), card prices, review & order counts |
+| `POST /api/v1/naver/parity` | **Cross-Marketplace Parity** | Catalog-matched live prices & seller offers across Naver, Coupang, Gmarket, 11st, SSG & LotteON |
+| `POST /api/v1/naver/detail` | **Variant Stock Detail** | SmartStore & BrandStore SKU details, full child-option (color/size) exact stock quantities & shipping |
+| `POST /api/v1/naver/benefits` | **Regular Coupons & 6-Tier NPay** | Downloadable coupons, 6-tier Naver Pay (NPay) point breakdown, card promos & buyer net effective price |
+| `POST /api/v1/naver/mega-coupon` | **Hidden Mega Coupons** | Store-follow / brand event mega coupons, spend thresholds & validity windows |
+
+- **Free Trial Console:** Register with email verification at **https://api.kordatafeed.com/app/** to receive **30 free trial credits** and test all 5 endpoints directly in the browser or via API key.
+- **Interactive OpenAPI / Swagger Docs:** **https://api.kordatafeed.com/docs**
+- **Billing & Cache Rules:** **Charge only on `200 OK`** — failed upstream calls trigger automatic instant credit refund. Repeated calls with identical parameters within **180s** hit cache at **0 credits** (`X-Cache-Status: HIT`).
+- **Quick Python Example (`requests.post`):**
+
+```python
+import requests
+
+resp = requests.post(
+    "https://api.kordatafeed.com/api/v1/naver/detail",
+    headers={"X-API-Key": "kdf_live_YOUR_API_KEY"},
+    json={"url": "https://brand.naver.com/dailylike/products/5304266139"},
+    timeout=30,
+).json()
+print(resp["data"]["sale_price_krw"], resp["data"]["total_stock"], resp["credits_charged"])
+```
 
 ---
 
 ## 1. Four Distinct Production Tables Included in `data/`
 
-Unlike surface-level web scrapes that only capture headline prices, this repository provides **four modular, non-overlapping datasets** (in both Zstd-compressed `.parquet` and UTF-8 BOM `.csv` formats) spanning the complete Korean digital retail funnel:
+This repository provides **four modular, non-overlapping datasets** (in both Zstd-compressed `.parquet` and UTF-8 BOM `.csv` formats) spanning the South Korean digital retail funnel:
 
-| # | Dataset Suite | Files in `data/` | Rows | Cols | Key Exclusive Telemetry |
+| # | Dataset Suite | Files in `data/` | Rows | Cols | Key Telemetry |
 | :- | :--- | :--- | ---: | ---: | :--- |
 | **01** | **Product Detail & SKU Variant Inventory** | `01_naver_product_detail_variant_stock_1200skus.*` | `1,200` | `30` | Total SKU stock, **color/size option-level remaining stock JSON** (`variants_stock_breakdown_json`), variant surcharges, 1–5★ rating distribution, `[도착보장]` Arrival Guarantee badge |
-| **02** | **Coupon Stack & NPay Net Effective Price** | `02_naver_coupon_npay_net_price_1200skus.*` | `1,200` | `26` | **1-KRW 4-tier checkout waterfall**: Gross price → Seller/Platform instant markdowns → Optimal auto-stacked coupons → **Naver Pay (NPay) point matrix** (Base, PayMoney, Bankbook, Plus Membership, Review) → **Buyer Net Effective Price** & total subsidy % |
+| **02** | **Coupon Stack & NPay Net Effective Price** | `02_naver_coupon_npay_net_price_1200skus.*` | `1,200` | `26` | **1-KRW 4-tier checkout waterfall**: Gross price → Seller/Platform instant markdowns → Optimal auto-stacked coupons → **6-tier Naver Pay (NPay) point matrix** → **Buyer Net Effective Price** & total subsidy % |
 | **03** | **Cross-Marketplace Price Parity** | `03_korea_cross_marketplace_price_parity_2000rows.*` | `2,000` | `22` | Entity-clustered `catalog_group_id` benchmarking live checkout prices & shipping fees across **BrandDirect 1P, SmartStore, Coupang (`쿠팡`), Gmarket (`G마켓`), 11st (`11번가`), SSG, LotteON & Auction** |
 | **04** | **Keyword Search Rank, Paid Ads & Velocity** | `04_naver_search_sponsored_ads_velocity_2000rows.*` | `2,000` | `24` | Raw Korean search keyword (`search_keyword_kr`), **Paid Sponsored Ad (`is_sponsored_ad = true`) vs. Organic slot rank**, trailing purchase velocity (`recent_purchase_velocity_cnt`), review counts |
 
@@ -29,17 +57,17 @@ Unlike surface-level web scrapes that only capture headline prices, this reposit
 
 ## 2. Primary Analytical & Quantitative Use Cases
 
-1. **Marketplace Dynamic Repricing & Parity Auditing (Naver vs. Coupang):** Benchmark live selling prices, delivery thresholds, and hidden coupon/NPay subsidies across competing Korean marketplaces.
-2. **Option-Level Sell-Through & Stockout Detection:** Track daily inventory depletion down to individual color/shade/size options on official 1P BrandStores and 3P SmartStores.
-3. **Brand MAP Enforcement & Margin Erosion Analysis:** Measure true consumer net-effective prices (`buyer_net_effective_price_krw`) after stacked vouchers and NPay loyalty point rebates.
-4. **Search Share-of-Shelf & Paid SEM Intelligence:** Quantify organic visibility vs. paid ad slot intensity across 500,000+ high-intent Korean retail search queries.
-5. **Institutional Alternative Data (`KRX: 035420`, `NYSE: CPNG`, `KRX: 090430`):** 100% public commercial product facts with **strictly Zero PII and Zero MNPI** — compliant with South Korea PIPA, EU GDPR, and CCPA.
+1. **Marketplace Repricing & Parity Auditing (Naver vs. Coupang):** Compare live selling prices, delivery thresholds, and stacked coupon/NPay subsidies across Korean marketplaces.
+2. **Option-Level Sell-Through & Stockout Detection:** Track daily inventory changes down to individual color, shade, or size variants on official 1P BrandStores and 3P SmartStores.
+3. **Brand MAP Tracking & Net-Price Analysis:** Compute actual buyer net-effective prices (`buyer_net_effective_price_krw`) after regular vouchers, hidden mega coupons, and NPay loyalty point rebates.
+4. **Search Share-of-Shelf & Paid SEM Tracking:** Separate organic visibility from paid ad slot intensity across high-intent Korean retail search keywords.
+5. **Public Retail Alternative Data (`KRX: 035420`, `NYSE: CPNG`, `KRX: 090430`):** 100% public commercial product facts with **strictly Zero PII and Zero MNPI** — aligned with South Korea PIPA, EU GDPR, and CCPA.
 
 ---
 
-## 3. Quick-Start Analysis (`DuckDB` / `Python`)
+## 3. Quick-Start Local Analysis (`DuckDB` / `Python`)
 
-Run `python examples/analyze_naver_sample.py` or execute directly in Python:
+Run `python examples/analyze_naver_sample.py` or query the bundled Parquet files directly:
 
 ```python
 import duckdb
@@ -79,13 +107,23 @@ print(con.execute("""
 
 ---
 
-## 4. Enterprise Cloud Delivery & Custom PoC
+## 4. Enterprise Cloud Delivery & Real-Time Access
 
-Full historical and daily/hourly partitions (**50M+ active Korean SKUs**) are delivered via **AWS S3, Snowflake Share, Google Cloud Storage, SFTP, or Sub-Second REST API**.
+Full historical and daily/hourly partitions (**50M+ active Korean SKUs**) are available via **AWS S3, Snowflake Share, Google Cloud Storage, SFTP**, or on-demand via the **5-endpoint Real-Time API (`https://api.kordatafeed.com/app/`)**.
 
-- **Portal & Live Terminal:** https://kordatafeed.com
-- **Technical Schema (102 Fields):** https://kordatafeed.com/schema.html
-- **Contact Data Engineering Desk:** `data@kordatafeed.com`
+---
+
+## Official Links, Schema & Citations
+
+- **Live API Console (30 Free Trial Credits):** https://api.kordatafeed.com/app/
+- **OpenAPI / Swagger Reference:** https://api.kordatafeed.com/docs
+- **Official Portal & Live 4-Table Preview:** https://kordatafeed.com
+- **Naver Shopping API Guide (EN / ZH):** https://kordatafeed.com/naver-shopping-api.html · https://kordatafeed.com/zh/naver-crawler-api.html
+- **102-Field Data Dictionary & Compliance (Zero PII / Non-MNPI):** https://kordatafeed.com/schema.html · https://kordatafeed.com/compliance.html
+- **CERN Zenodo Permanent DOIs:** [`10.5281/zenodo.25132075`](https://doi.org/10.5281/zenodo.25132075) · [`10.5281/zenodo.25132079`](https://doi.org/10.5281/zenodo.25132079)
+- **Enterprise Bulk Parquet (S3 / Snowflake) & Custom QPS:** `data@kordatafeed.com` (custom licensing scoped by coverage, cadence, and QPS)
+
+*Keywords: naver scraper, naver api, naver shopping api, naver smartstore api, naver crawler, Naver 爬虫 API, 네이버 쇼핑 크롤링 API, 스마트스토어 데이터.*
 
 ---
 *Disclaimer: Independent third-party retail intelligence provider. KorDataFeed is not affiliated with, endorsed by, or sponsored by NAVER Corp., Coupang, Inc., or other referenced marketplaces.*
